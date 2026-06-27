@@ -103,11 +103,13 @@ CATALOG = [
 
 
 async def seed_products():
-    count = await db.products.count_documents({})
-    if count == 0:
-        docs = [Product(**p).model_dump() for p in CATALOG]
-        await db.products.insert_many(docs)
-        logger.info(f"Seeded {len(docs)} products")
+    for p in CATALOG:
+        doc = Product(**p).model_dump()
+        existing = await db.products.find_one({"slug": p["slug"]}, {"id": 1, "_id": 0})
+        if existing:
+            doc["id"] = existing["id"]
+        await db.products.update_one({"slug": p["slug"]}, {"$set": doc}, upsert=True)
+    logger.info(f"Seeded/updated {len(CATALOG)} products")
 
 
 @app.on_event("startup")
