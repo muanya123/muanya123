@@ -1,72 +1,261 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, EmailStr
+from typing import List, Optional, Dict
 import uuid
 from datetime import datetime, timezone
 
+from emergentintegrations.payments.stripe.checkout import (
+    StripeCheckout,
+    CheckoutSessionResponse,
+    CheckoutStatusResponse,
+    CheckoutSessionRequest,
+)
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+STRIPE_API_KEY = os.environ.get('STRIPE_API_KEY')
 
-# Create a router with the /api prefix
+app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+
+# ---------- Models ----------
+class Product(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    slug: str
+    title: str
+    subtitle: str
+    description: str
+    category: str
+    price: float
+    original_price: float
+    image: str
+    is_bundle: bool = False
+    featured: bool = False
+    rating: float = 4.9
+    reviews: int = 0
+    pages: int = 0
+    tags: List[str] = []
+    inside: List[str] = []
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
+class CartItem(BaseModel):
+    slug: str
+    quantity: int = 1
+
+
+class CheckoutRequest(BaseModel):
+    items: List[CartItem]
+    origin_url: str
+    email: Optional[str] = None
+
+
+class NewsletterSignup(BaseModel):
+    email: EmailStr
+
+
+# ---------- Catalog ----------
+IMG = {
+    "nb1": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "nb2": "https://images.unsplash.com/photo-1620275765334-4ed948bb4502?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "nb3": "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "nb4": "https://images.unsplash.com/photo-1599008633840-052c7f756385?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "j1": "https://images.unsplash.com/photo-1592271019270-7b1b1ffe3b22?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "j2": "https://images.unsplash.com/photo-1531346618680-ab17d6dcd07c?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "j3": "https://images.unsplash.com/photo-1568945721873-b249709fe8fb?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+    "j4": "https://images.unsplash.com/photo-1654542645844-590f5b8c146a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1080",
+}
+
+CATEGORIES = ["Bundles", "Cheat Sheets", "Workbooks", "Exam Prep", "Kids & Teens", "Trauma & EMDR"]
+
+CATALOG = [
+    {"slug": "complete-practice-library", "title": "The Complete Practice Library", "subtitle": "Every resource in the shop, one download", "category": "Bundles", "price": 129.0, "original_price": 329.0, "image": IMG["nb3"], "is_bundle": True, "featured": True, "reviews": 412, "pages": 2400, "tags": ["8,000+ pages", "Lifetime access", "Best value"], "inside": ["The full CBT, DBT & ACT worksheet collections", "Every cheat sheet, workbook & flashcard set", "Kids, teen & adult resources", "Free lifetime updates as new tools are added"], "description": "The entire Success in Social Work catalogue in a single, organised download. Thousands of clinician-reviewed pages spanning every modality and population you work with \u2014 ready to print or share digitally with clients the moment you check out."},
+    {"slug": "mega-therapy-worksheet-vault", "title": "Mega Therapy Worksheet Vault", "subtitle": "300+ go-to worksheets for daily practice", "category": "Bundles", "price": 39.0, "original_price": 99.0, "image": IMG["nb1"], "is_bundle": True, "featured": True, "reviews": 286, "pages": 900, "tags": ["300+ worksheets", "CBT \u00b7 DBT \u00b7 Trauma"], "inside": ["Anxiety, depression & mood worksheets", "Trauma, PTSD & safety-planning tools", "CBT & DBT skill-building exercises", "Couples, family & communication handouts"], "description": "A deep, ready-to-use library covering the presentations you see most. Each worksheet is grounded in evidence-based frameworks and designed so clients can complete them between sessions without confusion."},
+    {"slug": "teen-kids-therapy-collection", "title": "Teen & Kids Therapy Collection", "subtitle": "Engaging, age-appropriate tools", "category": "Kids & Teens", "price": 39.0, "original_price": 99.0, "image": IMG["j2"], "is_bundle": True, "featured": True, "reviews": 198, "pages": 650, "tags": ["Ages 5\u201317", "SEL \u00b7 ADHD \u00b7 Autism"], "inside": ["Emotion regulation & zones-of-regulation tools", "Social-skills scenario cards & role-plays", "Self-esteem & confidence activities", "Calming and sensory-support visuals"], "description": "Warm, visual, and easy to follow \u2014 a complete set of activities that hold a young client's attention while teaching the skills that matter. Perfect for school counsellors, paediatric therapists and parents."},
+    {"slug": "cbt-trauma-toolkit", "title": "CBT for Trauma Toolkit", "subtitle": "Polyvagal, EMDR-aligned & grounding tools", "category": "Trauma & EMDR", "price": 11.0, "original_price": 29.0, "image": IMG["j3"], "is_bundle": True, "featured": False, "reviews": 143, "pages": 120, "tags": ["Window of tolerance", "Safety planning"], "inside": ["Window-of-tolerance & nervous-system maps", "Inner-critic & cognitive-restructuring sheets", "Grounding & resourcing scripts", "Safety-plan and stabilisation templates"], "description": "A focused toolkit for trauma-informed work, blending CBT structure with polyvagal and EMDR-aligned stabilisation. Built to help clients feel safe before they go deep."},
+    {"slug": "emotional-regulation-cheat-sheet", "title": "Emotional Regulation Cheat Sheet", "subtitle": "Self-regulation at a glance", "category": "Cheat Sheets", "price": 4.9, "original_price": 9.9, "image": IMG["nb2"], "reviews": 96, "pages": 4, "tags": ["Printable PDF", "Poster + handout"], "inside": ["One-page regulation reference poster", "Client-friendly coping menu", "Therapist quick-prompt guide"], "description": "A beautifully condensed reference your clients will actually keep on the fridge. Translates the science of emotional regulation into plain, usable steps."},
+    {"slug": "anxiety-coping-skills-cheat-sheet", "title": "Anxiety Coping Skills Cheat Sheet", "subtitle": "Psychoeducation for counsellors & clients", "category": "Cheat Sheets", "price": 4.9, "original_price": 9.9, "image": IMG["j4"], "reviews": 121, "pages": 5, "tags": ["Printable PDF", "Psychoeducation"], "inside": ["Fight/flight/freeze explainer", "Grounding & breathing techniques", "Thought-reframing prompts"], "description": "Give anxious clients a calm, clear map of what's happening in their body and exactly what to do about it. Ideal as a session handout or take-home."},
+    {"slug": "attachment-styles-cheat-sheet", "title": "Attachment Styles Cheat Sheet", "subtitle": "Anxious, avoidant & secure, decoded", "category": "Cheat Sheets", "price": 5.9, "original_price": 11.9, "image": IMG["nb4"], "reviews": 88, "pages": 6, "tags": ["Couples work", "Adult attachment"], "inside": ["Four-style comparison chart", "Triggers & needs by style", "Couples conversation prompts"], "description": "A clinician-grade reference that makes attachment theory click for clients in minutes. Especially powerful in couples and individual relational work."},
+    {"slug": "nervous-system-regulation-cheat-sheet", "title": "Nervous System Regulation Cheat Sheet", "subtitle": "Somatic & vagus-nerve exercises", "category": "Cheat Sheets", "price": 4.9, "original_price": 9.9, "image": IMG["j1"], "reviews": 74, "pages": 4, "tags": ["Somatic", "Polyvagal"], "inside": ["Vagus-nerve reset exercises", "Body-based grounding sequence", "Daily regulation routine"], "description": "Bring the body into the room. Simple, evidence-informed somatic exercises clients can use the moment dysregulation hits."},
+    {"slug": "dbt-skills-workbook", "title": "DBT Skills Workbook", "subtitle": "Mindfulness to distress tolerance", "category": "Workbooks", "price": 8.9, "original_price": 19.9, "image": IMG["j3"], "reviews": 156, "pages": 60, "tags": ["4 DBT modules", "Fillable"], "inside": ["Mindfulness practices", "Distress-tolerance skills (TIPP, ACCEPTS)", "Emotion-regulation worksheets", "Interpersonal-effectiveness (DEAR MAN)"], "description": "A structured, four-module DBT workbook your clients can work through skill by skill. Clear instructions, real examples, and space to practise."},
+    {"slug": "highly-sensitive-person-workbook", "title": "Highly Sensitive Person Workbook", "subtitle": "Coping skills for HSPs", "category": "Workbooks", "price": 7.9, "original_price": 16.9, "image": IMG["nb1"], "reviews": 67, "pages": 40, "tags": ["Sensory overload", "Self-compassion"], "inside": ["HSP self-assessment", "Sensory-overload coping plan", "Boundary & energy-management tools"], "description": "Validating, practical support for highly sensitive clients \u2014 reframing sensitivity as a strength while teaching real strategies for overwhelm."},
+    {"slug": "perfectionism-worksheet-bundle", "title": "Perfectionism Worksheet Bundle", "subtitle": "Break the perfectionist cycle", "category": "Workbooks", "price": 12.9, "original_price": 29.9, "image": IMG["nb3"], "reviews": 81, "pages": 35, "tags": ["CBT", "Self-assessment"], "inside": ["Perfectionism self-assessment quiz", "Cycle-mapping worksheet", "Self-compassion & reframing exercises"], "description": "Help clients loosen the grip of all-or-nothing thinking with a focused CBT bundle that names the pattern and offers a kinder way forward."},
+    {"slug": "lcsw-aswb-exam-study-guide", "title": "LCSW / ASWB Exam Study Guide", "subtitle": "Pass with confidence", "category": "Exam Prep", "price": 21.9, "original_price": 54.9, "image": IMG["nb2"], "featured": True, "reviews": 203, "pages": 180, "tags": ["Mock exam", "Detailed notes"], "inside": ["Comprehensive content notes", "High-yield concept summaries", "Full-length mock exam + answers", "Test-day strategy guide"], "description": "Everything you need to walk into the ASWB exam prepared. Built by a clinician who has mentored hundreds of social workers to licensure."},
+    {"slug": "rewire-attachment-style-workbook", "title": "Rewire Your Attachment Style Workbook", "subtitle": "From insecure to earned-secure", "category": "Workbooks", "price": 14.9, "original_price": 34.9, "image": IMG["j2"], "reviews": 59, "pages": 48, "tags": ["Attachment quiz", "Couples"], "inside": ["Attachment-style quiz", "Trigger-mapping exercises", "Earned-security practices", "Relationship-needs worksheets"], "description": "A guided journey for clients ready to understand and reshape how they connect. Reflective prompts paired with concrete relational skills."},
+    {"slug": "social-skills-scenario-cards", "title": "Social Skills Scenario Cards", "subtitle": "120 SEL prompts for kids", "category": "Kids & Teens", "price": 8.9, "original_price": 19.9, "image": IMG["j4"], "reviews": 64, "pages": 30, "tags": ["120 cards", "Autism \u00b7 ADHD"], "inside": ["120 real-life social scenarios", "Conflict-resolution prompts", "Problem-solving discussion cards"], "description": "Turn social-skills practice into a game. Print-and-cut cards that spark conversation about friendship, conflict and emotions."},
+    {"slug": "emdr-therapist-toolkit", "title": "EMDR Therapist Toolkit", "subtitle": "Resourcing, interweaves & scripts", "category": "Trauma & EMDR", "price": 11.9, "original_price": 27.9, "image": IMG["nb4"], "reviews": 72, "pages": 50, "tags": ["Scripts", "Resourcing"], "inside": ["Resourcing & containment scripts", "Cognitive-interweave prompts", "Session-planning templates"], "description": "Practical scaffolding for EMDR clinicians \u2014 ready-to-use scripts and prompts that keep reprocessing safe and on track."},
+    {"slug": "therapist-one-liners-cheat-sheet", "title": "Therapist One-Liners Cheat Sheet", "subtitle": "The right words, ready", "category": "Cheat Sheets", "price": 7.9, "original_price": 15.9, "image": IMG["j1"], "reviews": 110, "pages": 8, "tags": ["Reflection prompts", "Counsellor tools"], "inside": ["Validating reflections by theme", "Powerful open questions", "Reframes & grounding phrases"], "description": "A pocket bank of therapeutic phrasing for those moments you want exactly the right words. Loved by new and seasoned clinicians alike."},
+]
+
+
+async def seed_products():
+    count = await db.products.count_documents({})
+    if count == 0:
+        docs = [Product(**p).model_dump() for p in CATALOG]
+        await db.products.insert_many(docs)
+        logger.info(f"Seeded {len(docs)} products")
+
+
+@app.on_event("startup")
+async def on_startup():
+    await seed_products()
+
+
+# ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Success in Social Work API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/categories")
+async def get_categories():
+    return CATEGORIES
 
-# Include the router in the main app
+
+@api_router.get("/products", response_model=List[Product])
+async def get_products(category: Optional[str] = None, search: Optional[str] = None, featured: Optional[bool] = None):
+    query: Dict = {}
+    if category and category != "All":
+        query["category"] = category
+    if featured is not None:
+        query["featured"] = featured
+    if search:
+        query["title"] = {"$regex": search, "$options": "i"}
+    products = await db.products.find(query, {"_id": 0}).to_list(200)
+    return products
+
+
+@api_router.get("/products/{slug}", response_model=Product)
+async def get_product(slug: str):
+    product = await db.products.find_one({"slug": slug}, {"_id": 0})
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
+
+
+@api_router.post("/newsletter")
+async def newsletter(signup: NewsletterSignup):
+    existing = await db.newsletter.find_one({"email": signup.email})
+    if not existing:
+        await db.newsletter.insert_one({
+            "id": str(uuid.uuid4()),
+            "email": signup.email,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+    return {"success": True, "message": "You're in! Check your inbox for your free resource."}
+
+
+@api_router.post("/checkout/session")
+async def create_checkout(req: CheckoutRequest, request: Request):
+    if not req.items:
+        raise HTTPException(status_code=400, detail="Cart is empty")
+
+    slugs = [i.slug for i in req.items]
+    products = await db.products.find({"slug": {"$in": slugs}}, {"_id": 0}).to_list(200)
+    price_map = {p["slug"]: p for p in products}
+
+    amount = 0.0
+    item_titles = []
+    for item in req.items:
+        prod = price_map.get(item.slug)
+        if not prod:
+            raise HTTPException(status_code=400, detail=f"Invalid product: {item.slug}")
+        qty = max(1, item.quantity)
+        amount += float(prod["price"]) * qty
+        item_titles.append(f"{prod['title']} x{qty}")
+
+    amount = round(amount, 2)
+
+    host_url = req.origin_url.rstrip("/")
+    success_url = f"{host_url}/checkout/return?session_id={{CHECKOUT_SESSION_ID}}"
+    cancel_url = f"{host_url}/cart"
+
+    webhook_url = f"{str(request.base_url).rstrip('/')}/api/webhook/stripe"
+    stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+
+    metadata = {
+        "email": req.email or "guest",
+        "items": ", ".join(item_titles)[:480],
+        "source": "web_checkout",
+    }
+    checkout_request = CheckoutSessionRequest(
+        amount=amount,
+        currency="usd",
+        success_url=success_url,
+        cancel_url=cancel_url,
+        metadata=metadata,
+    )
+    session: CheckoutSessionResponse = await stripe_checkout.create_checkout_session(checkout_request)
+
+    await db.payment_transactions.insert_one({
+        "id": str(uuid.uuid4()),
+        "session_id": session.session_id,
+        "amount": amount,
+        "currency": "usd",
+        "email": req.email or "guest",
+        "items": [i.model_dump() for i in req.items],
+        "metadata": metadata,
+        "payment_status": "initiated",
+        "status": "open",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    })
+
+    return {"url": session.url, "session_id": session.session_id}
+
+
+@api_router.get("/checkout/status/{session_id}")
+async def checkout_status(session_id: str):
+    stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url="")
+    status: CheckoutStatusResponse = await stripe_checkout.get_checkout_status(session_id)
+
+    txn = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+    if txn and txn.get("payment_status") != "paid":
+        await db.payment_transactions.update_one(
+            {"session_id": session_id},
+            {"$set": {"payment_status": status.payment_status, "status": status.status,
+                      "updated_at": datetime.now(timezone.utc).isoformat()}},
+        )
+
+    return {
+        "status": status.status,
+        "payment_status": status.payment_status,
+        "amount_total": status.amount_total,
+        "currency": status.currency,
+    }
+
+
+@api_router.post("/webhook/stripe")
+async def stripe_webhook(request: Request):
+    body = await request.body()
+    sig = request.headers.get("Stripe-Signature")
+    stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url="")
+    try:
+        webhook_response = await stripe_checkout.handle_webhook(body, sig)
+        await db.payment_transactions.update_one(
+            {"session_id": webhook_response.session_id},
+            {"$set": {"payment_status": webhook_response.payment_status,
+                      "updated_at": datetime.now(timezone.utc).isoformat()}},
+        )
+    except Exception as e:
+        logger.error(f"Webhook error: {e}")
+        raise HTTPException(status_code=400, detail="Webhook error")
+    return {"received": True}
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -77,12 +266,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

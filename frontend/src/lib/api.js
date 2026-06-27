@@ -1,0 +1,38 @@
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+export const API = `${BACKEND_URL}/api`;
+
+export const api = axios.create({ baseURL: API });
+
+export const fetchProducts = async (params = {}) => {
+  const { data } = await api.get("/products", { params });
+  return data;
+};
+
+export const fetchProduct = async (slug) => {
+  const { data } = await api.get(`/products/${slug}`);
+  return data;
+};
+
+export const fetchCategories = async () => {
+  const { data } = await api.get("/categories");
+  return data;
+};
+
+export const subscribeNewsletter = async (email) => {
+  const { data } = await api.post("/newsletter", { email });
+  return data;
+};
+
+export const createCheckout = async (payload) => {
+  const { data } = await api.post("/checkout/session", payload);
+  return data;
+};
+
+export const getCheckoutStatus = async (sessionId) => {
+  const { data } = await api.get(`/checkout/status/${sessionId}`);
+  return data;
+};
+
+export const money = (n) => `$${Number(n).toFixed(2)}`;

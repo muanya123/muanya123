@@ -12,7 +12,20 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        heading: ['"Cormorant Garamond"', 'serif'],
+        body: ['Outfit', 'sans-serif'],
+      },
       colors: {
+        brand: {
+          orange: '#D96C4A',
+          orangeHover: '#C25D3E',
+          cream: '#FDFBF7',
+          surface: '#F4EFE6',
+          ink: '#262626',
+          muted: '#5C5C5C',
+          brown: '#8A5A44',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
