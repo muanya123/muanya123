@@ -153,10 +153,12 @@ class TestImageUpload:
         d = r.json()
         assert "url" in d
         url = d["url"]
-        assert "/api/files/" in url
+        # Should now be a relative URL like /api/files/...
+        assert url.startswith("/api/files/"), f"expected relative /api/files/... got: {url}"
 
-        # Public access (no auth)
-        g = requests.get(url, timeout=60)
+        # Public access (no auth) via REACT_APP_BACKEND_URL
+        full_url = f"{BASE_URL}{url}"
+        g = requests.get(full_url, timeout=60)
         assert g.status_code == 200, f"got {g.status_code}: {g.text[:200]}"
         assert g.headers.get("content-type", "").startswith("image/")
         assert len(g.content) > 0

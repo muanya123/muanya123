@@ -1,0 +1,35 @@
+{
+  "summary": "RETEST after iteration_3 fixes. Both prior critical issues are RESOLVED. Home '/' now renders fully with correct copy ('Families. Educators. Clinicians.' + 'What people are saying'). POST /api/admin/upload now returns a relative URL ('/api/files/...') that resolves publicly via REACT_APP_BACKEND_URL ingress (HTTP 200 image bytes). Full regression PASSES: 40/40 pytest tests green; admin UI flow (login -> create product with image -> visible+rendered on /shop -> edit -> delete) PASSES; Stripe TEST checkout PASSES with redirect to /checkout/return showing data-testid=checkout-success and cart cleared. All 41 products report rating=5.0 and reviews=20.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin.py",
+    "/app/backend/tests/test_backend.py",
+    "/app/test_reports/pytest/iteration_4.xml"
+  ],
+  "action_items": [
+    "No blockers. Optional: implement brute-force lockout on /api/auth/login (5 fails) per spec - not currently enforced. Optional: add a delete endpoint for uploaded files to enable test image cleanup."
+  ],
+  "critical_code_review_comments": [
+    "server.py upload_image now returns relative '/api/files/{path}' - clean, host-agnostic, works behind k8s ingress. Good fix.",
+    "Home.jsx MADE FOR section is now static text (no undefined `audiences` array) - safe and matches spec copy.",
+    "Auth still uses Bearer/localStorage (matches stated requirement). bcrypt verify works (login succeeds; previous iterations confirmed $2b$ hash).",
+    "No brute-force lockout on /api/auth/login - mentioned in spec but not implemented (non-blocker for this iteration).",
+    "Test image files accumulate in object storage (no delete API) - acceptable per main agent note."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin.py (updated TestImageUpload to assert relative URL and fetch via REACT_APP_BACKEND_URL)"
+  ],
+  "success_rate": {"backend": "100% (40/40)", "frontend": "100% (home, admin CRUD+upload+rendering, Stripe checkout, cart clear)"},
+  "test_credentials": "Admin: ellena@ellenapurpose.com / EllenaAdmin2026! Stripe test card 4242 4242 4242 4242 (any future exp/CVC/ZIP).",
+  "seed_data_creation": "Created and cleaned up 'TEST Success Social Work UI' product via admin UI (edited to 'TEST Updated UI Product' then deleted). One uploaded test image left in object storage at ellenapurpose/products/<uuid>.png (no delete endpoint - acceptable per main agent note).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "iteration_4 verified both prior fixes (Home audiences crash + upload URL 403) are resolved. All backend & frontend regressions green. Re-run /app/backend/tests/ with REACT_APP_BACKEND_URL env (set in shell) to regression-test. test_admin.py::TestImageUpload now asserts relative URL and fetches via BASE_URL. No code changes are needed.",
+  "rca of the issue": "N/A - retest. Prior RCAs (audiences undefined; request.base_url returning internal cluster host) were correctly addressed in this iteration: Home.jsx replaced the chips block with static heading+paragraph and server.py upload_image now returns f'/api/files/{path}', so the frontend renders product.image as a same-origin relative URL that the ingress rewrites to the backend."
+}

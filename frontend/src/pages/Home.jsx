@@ -81,16 +81,8 @@ export default function Home() {
       {/* MADE FOR */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 lg:pt-24 text-center" data-testid="audience-section">
         <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Made for</span>
-        <h2 className="font-heading text-3xl lg:text-4xl text-brand-ink mt-3 mb-4">The people who help people</h2>
-        <p className="text-brand-muted max-w-2xl mx-auto mb-8">Made for parents of children diagnosed with Autism and ADHD, and the coaches, therapists, counsellors, social workers and teachers who support them every day.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          {audiences.map((a, i) => (
-            <motion.span key={a} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-surface border border-brand-brown/15 text-brand-ink font-medium" data-testid={`audience-${a.replace(/\s/g, "-").toLowerCase()}`}>
-              <Check className="w-4 h-4 text-brand-orange" /> {a}
-            </motion.span>
-          ))}
-        </div>
+        <h2 className="font-heading text-3xl lg:text-4xl text-brand-ink mt-3 mb-5">Families. Educators. Clinicians.</h2>
+        <p className="text-brand-muted max-w-2xl mx-auto">Created for parents, coaches, therapists, counsellors, mental health professionals, and teachers who want practical, evidence-informed tools they can use immediately.</p>
       </section>
 
       {/* BENEFITS */}

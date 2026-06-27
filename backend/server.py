@@ -457,8 +457,7 @@ async def upload_image(request: Request, file: UploadFile = File(...), admin=Dep
     data = await file.read()
     result = put_object(path, data, content_type)
     await db.files.insert_one({"id": str(uuid.uuid4()), "storage_path": result["path"], "original_filename": file.filename, "content_type": content_type, "created_at": datetime.now(timezone.utc).isoformat()})
-    base = str(request.base_url).rstrip("/")
-    return {"url": f"{base}/api/files/{result['path']}"}
+    return {"url": f"/api/files/{result['path']}"}
 
 
 @api_router.get("/files/{path:path}")
