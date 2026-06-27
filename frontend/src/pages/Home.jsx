@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Star, ArrowRight, ShieldCheck, Zap, BookOpen, Brain, Quote } from "lucide-react";
+import { Star, ArrowRight, ShieldCheck, Zap, BookOpen, Brain, Quote, Check } from "lucide-react";
 import { fetchProducts, money } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 import { Newsletter } from "@/components/Newsletter";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
-const FOUNDER_IMG = "https://static.prod-images.emergentagent.com/jobs/a60d81ad-c0da-457a-a33f-7ec0130789c3/images/1c260c28b94ad54fa256c9c8b781af8a2af8eaea72c54cc70a8c35f0b56fdfc7.png";
+const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_success-social-work/artifacts/xmakm44f_IMG_7056.png";
 
 const benefits = [
   { icon: Brain, title: "Science-backed", text: "Every worksheet is grounded in CBT, DBT, ACT and polyvagal frameworks — not guesswork." },
@@ -23,6 +23,8 @@ const testimonials = [
 ];
 
 const social = ["35,800+ Downloads", "4.9/5 Average Rating", "Trusted by 10,000+ Therapists", "Instant Digital Delivery", "Clinician-Crafted"];
+
+const audiences = ["Coaches", "Therapists", "Counselors", "Social Workers", "Teachers", "Parents"];
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
@@ -45,7 +47,7 @@ export default function Home() {
               Therapy resources that feel as good as they work.
             </h1>
             <p className="text-lg text-brand-muted max-w-lg mb-9 leading-relaxed">
-              Evidence-based worksheets, workbooks and flashcards for the people who hold space for others — therapists, counsellors, teachers and parents. Download instantly and put them to work in everyday practice.
+              Evidence-based worksheets, workbooks and flashcards for coaches, therapists, counsellors, social workers, teachers and parents. Download instantly and put them to work in everyday practice.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/shop" className="bg-brand-orange text-brand-cream rounded-full px-8 py-4 font-medium inline-flex items-center justify-center gap-2 hover:bg-brand-orangeHover active:scale-95 transition-all" data-testid="hero-cta">
@@ -74,6 +76,20 @@ export default function Home() {
             <span key={i} className="mx-8 text-sm font-semibold uppercase tracking-[0.15em] text-brand-brown flex items-center gap-8">
               {s} <span className="text-brand-orange">✦</span>
             </span>
+          ))}
+        </div>
+      </section>
+
+      {/* MADE FOR */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 lg:pt-24 text-center" data-testid="audience-section">
+        <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Made for</span>
+        <h2 className="font-heading text-3xl lg:text-4xl text-brand-ink mt-3 mb-8">The people who help people</h2>
+        <div className="flex flex-wrap justify-center gap-3">
+          {audiences.map((a, i) => (
+            <motion.span key={a} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-surface border border-brand-brown/15 text-brand-ink font-medium" data-testid={`audience-${a.replace(/\s/g, "-").toLowerCase()}`}>
+              <Check className="w-4 h-4 text-brand-orange" /> {a}
+            </motion.span>
           ))}
         </div>
       </section>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Star, ArrowRight } from "lucide-react";
 import { Newsletter } from "@/components/Newsletter";
 
-const FOUNDER_IMG = "https://static.prod-images.emergentagent.com/jobs/a60d81ad-c0da-457a-a33f-7ec0130789c3/images/1c260c28b94ad54fa256c9c8b781af8a2af8eaea72c54cc70a8c35f0b56fdfc7.png";
+const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_success-social-work/artifacts/xmakm44f_IMG_7056.png";
 
 const stats = [
   { num: "189+", label: "Therapy resources" },
