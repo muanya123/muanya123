@@ -19,8 +19,8 @@ export const Navbar = () => {
     <header className="sticky top-0 z-50 bg-brand-cream/85 backdrop-blur-md border-b border-brand-brown/10" data-testid="navbar">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
         <Link to="/" className="flex flex-col leading-none" data-testid="logo-link">
-          <span className="font-heading text-2xl font-semibold text-brand-ink tracking-tight">Success in Social Work</span>
-          <span className="text-[10px] tracking-[0.3em] uppercase text-brand-brown font-body font-semibold">Clinician-crafted resources</span>
+          <span className="font-heading text-2xl font-semibold text-brand-ink tracking-tight">EllenaPurpose</span>
+          <span className="text-[10px] tracking-[0.3em] uppercase text-brand-brown font-body font-semibold">Therapy &amp; wellbeing resources</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-9">

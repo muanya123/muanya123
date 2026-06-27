@@ -31,7 +31,7 @@ export const Newsletter = () => {
         </span>
         <h2 className="font-heading text-4xl lg:text-5xl text-brand-cream mb-4">Get a free Coping Skills Cheat Sheet</h2>
         <p className="text-brand-cream/90 text-base max-w-xl mx-auto mb-8">
-          Join 10,000+ therapists and helpers. Drop your email and we'll send a free, clinician-reviewed worksheet plus first access to new tools and member-only discounts.
+          Join thousands of therapists, counsellors, teachers and parents. Drop your email and we'll send a free, clinician-reviewed worksheet plus first access to new tools and member-only discounts.
         </p>
         <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="newsletter-form">
           <input

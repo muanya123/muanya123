@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Newsletter } from "@/components/Newsletter";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
-const FOUNDER_IMG = "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=srgb&fm=jpg&q=85&w=1000";
+const FOUNDER_IMG = "https://static.prod-images.emergentagent.com/jobs/a60d81ad-c0da-457a-a33f-7ec0130789c3/images/1c260c28b94ad54fa256c9c8b781af8a2af8eaea72c54cc70a8c35f0b56fdfc7.png";
 
 const benefits = [
   { icon: Brain, title: "Science-backed", text: "Every worksheet is grounded in CBT, DBT, ACT and polyvagal frameworks — not guesswork." },
@@ -45,7 +45,7 @@ export default function Home() {
               Therapy resources that feel as good as they work.
             </h1>
             <p className="text-lg text-brand-muted max-w-lg mb-9 leading-relaxed">
-              Evidence-based worksheets, cheat sheets and workbooks — crafted by a clinician with 20+ years in the field. Download instantly, use today, and give every client your best work.
+              Evidence-based worksheets, workbooks and flashcards for the people who hold space for others — therapists, counsellors, teachers and parents. Download instantly and put them to work in everyday practice.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/shop" className="bg-brand-orange text-brand-cream rounded-full px-8 py-4 font-medium inline-flex items-center justify-center gap-2 hover:bg-brand-orangeHover active:scale-95 transition-all" data-testid="hero-cta">
@@ -118,15 +118,15 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center" data-testid="founder-section">
         <div className="relative order-2 lg:order-1">
           <div className="absolute -inset-4 bg-brand-orange/10 rounded-[2rem] rotate-2" />
-          <img src={FOUNDER_IMG} alt="Mary Beth, founder" className="relative rounded-[2rem] shadow-xl w-full object-cover aspect-[4/5]" />
+          <img src={FOUNDER_IMG} alt="Ellena, founder" className="relative rounded-[2rem] shadow-xl w-full object-cover aspect-[4/5]" />
         </div>
         <div className="order-1 lg:order-2">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Our story</span>
-          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3 mb-6">Made by a social worker who's been in your chair.</h2>
+          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3 mb-6">Made by a mental health professional who truly gets it.</h2>
           <div className="space-y-4 text-brand-muted leading-relaxed">
-            <p>I'm Mary Beth — a licensed clinician with over 20 years supporting people through their hardest seasons. I built these resources because I was tired of cobbling worksheets together at 11pm between sessions.</p>
-            <p>Every tool here is something I'd actually hand a client: clear, compassionate, and grounded in the science. No fluff, no jargon — just resources that make your work lighter and your clients' progress faster.</p>
-            <p className="font-heading text-2xl text-brand-ink italic">"Good tools shouldn't be a luxury. They should be on every helper's desk."</p>
+            <p>I'm Ellena — a mental health professional who spends my days supporting people through their hardest moments. I curated this library because I was tired of cobbling resources together late at night between sessions and school runs.</p>
+            <p>Every tool here is something I'd actually hand a client, a student or my own family: clear, compassionate, and grounded in the science. No fluff, no jargon — just resources that make supporting others lighter and progress faster.</p>
+            <p className="font-heading text-2xl text-brand-ink italic">"Good tools shouldn't be a luxury. They belong on every helper's and parent's desk."</p>
           </div>
           <Link to="/about" className="inline-flex items-center gap-2 mt-8 text-brand-orange font-medium hover:gap-3 transition-all" data-testid="founder-cta">
             Read the full story <ArrowRight className="w-4 h-4" />
