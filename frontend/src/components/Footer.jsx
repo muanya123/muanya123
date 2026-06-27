@@ -10,7 +10,7 @@ export const Footer = () => (
           Evidence-based, ready-to-use therapy and wellbeing resources, curated by a practising mental health professional. Instant digital downloads for clinicians, educators and parents.
         </p>
         <div className="flex items-center gap-2 mt-6 text-sm text-brand-cream/60">
-          <Heart className="w-4 h-4 text-brand-orange" fill="#D96C4A" /> 35,800+ downloads &middot; 4.9/5 from 1,400+ reviews
+          <Heart className="w-4 h-4 text-brand-orange" fill="#D96C4A" /> 1500+ downloads &middot; 5.0 from 20 reviews
         </div>
       </div>
       <div>
@@ -31,7 +31,7 @@ export const Footer = () => (
       </div>
     </div>
     <div className="border-t border-brand-cream/10 py-6 text-center text-xs text-brand-cream/50">
-      © {new Date().getFullYear()} EllenaPurpose. All resources are for professional and personal use. · <Link to="/admin/login" className="hover:text-brand-orange transition-colors">Admin</Link>
+      © {new Date().getFullYear()} EllenaPurpose. All resources are licensed for personal and professional use only and may not be resold or redistributed. · <Link to="/admin/login" className="hover:text-brand-orange transition-colors">Admin</Link>
     </div>
   </footer>
 );

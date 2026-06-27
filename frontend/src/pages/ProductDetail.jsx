@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { Star, Check, Download, ShieldCheck, ArrowLeft, ShoppingBag } from "lucide-react";
+import { Star, Check, Download, ShieldCheck, ArrowLeft, ShoppingBag, Sparkles, FileText, BookOpen } from "lucide-react";
 import { fetchProduct, money } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
@@ -50,18 +50,30 @@ export default function ProductDetail() {
               )}
             </div>
 
-            <p className="text-brand-muted leading-relaxed mb-8">{product.description}</p>
-
-            <div className="bg-brand-surface rounded-2xl p-6 mb-8">
-              <h3 className="font-heading text-2xl text-brand-ink mb-4">What's inside</h3>
-              <ul className="space-y-3">
-                {product.inside.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-brand-ink/90">
-                    <Check className="w-5 h-5 text-brand-orange shrink-0 mt-0.5" /> <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="bg-white border border-brand-brown/15 rounded-2xl p-5 mb-6" data-testid="product-highlights">
+              <h3 className="text-xs uppercase tracking-[0.18em] text-brand-brown font-semibold mb-3">Highlights</h3>
+              <div className="space-y-2 text-sm text-brand-ink/90">
+                <div className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-brand-orange" /> Designed by EllenaPurpose</div>
+                <div className="flex items-center gap-2"><Download className="w-4 h-4 text-brand-orange" /> Digital download</div>
+                <div className="flex items-center gap-2"><FileText className="w-4 h-4 text-brand-orange" /> Digital file type(s): {product.file_type || "1 PDF"}</div>
+                {product.pages > 0 && <div className="flex items-center gap-2"><BookOpen className="w-4 h-4 text-brand-orange" /> {product.pages.toLocaleString()} pages</div>}
+              </div>
             </div>
+
+            <div className="text-brand-muted leading-relaxed mb-8 whitespace-pre-line" data-testid="product-description">{product.description}</div>
+
+            {product.inside && product.inside.length > 0 && (
+              <div className="bg-brand-surface rounded-2xl p-6 mb-8">
+                <h3 className="font-heading text-2xl text-brand-ink mb-4">What's inside</h3>
+                <ul className="space-y-3">
+                  {product.inside.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-brand-ink/90">
+                      <Check className="w-5 h-5 text-brand-orange shrink-0 mt-0.5" /> <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <button onClick={() => { addItem(product); toast.success("Added to cart"); }} className="flex-1 border-2 border-brand-ink text-brand-ink rounded-full px-8 py-4 font-medium inline-flex items-center justify-center gap-2 hover:bg-brand-ink hover:text-brand-cream active:scale-95 transition-all" data-testid="add-to-cart-button">
@@ -72,10 +84,13 @@ export default function ProductDetail() {
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-5 text-sm text-brand-muted">
+            <div className="flex flex-wrap gap-5 text-sm text-brand-muted mb-6">
               <span className="inline-flex items-center gap-2"><Download className="w-4 h-4 text-brand-brown" /> Instant download</span>
               <span className="inline-flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-brand-brown" /> Secure Stripe checkout</span>
-              {product.pages > 0 && <span className="inline-flex items-center gap-2"><Check className="w-4 h-4 text-brand-brown" /> {product.pages.toLocaleString()} pages</span>}
+            </div>
+
+            <div className="bg-brand-cream border border-brand-brown/15 rounded-xl p-4 text-xs text-brand-muted leading-relaxed" data-testid="product-legal-note">
+              <strong className="text-brand-ink">Please note:</strong> This is a digital product, no physical item will be shipped. All sales are final. These resources are licensed for your personal and professional use only and may not be resold, shared or redistributed.
             </div>
           </div>
         </div>

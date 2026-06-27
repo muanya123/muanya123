@@ -22,7 +22,7 @@ const testimonials = [
   { name: "Ariana T., School Counsellor", text: "Well organised, helpful, and delivered immediately. The teen tools are exactly what my caseload needed." },
 ];
 
-const social = ["35,800+ Downloads", "4.9/5 Average Rating", "Trusted by 10,000+ Therapists", "Instant Digital Delivery", "Clinician-Crafted"];
+const social = ["1,500+ Downloads", "5.0/5 Average Rating", "Resources You Can Trust", "Instant Digital Delivery", "Clinician-Crafted"];
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
@@ -39,7 +39,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="flex items-center gap-2 mb-6">
               <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-brand-orange" fill="#D96C4A" />)}</div>
-              <span className="text-sm text-brand-muted font-medium">4.9 from 1,400+ reviews</span>
+              <span className="text-sm text-brand-muted font-medium">5.0 from 20 reviews</span>
             </div>
             <h1 className="font-heading text-5xl lg:text-6xl xl:text-7xl text-brand-ink leading-[1.02] tracking-tight mb-6">
               Therapy resources that feel as good as they work.

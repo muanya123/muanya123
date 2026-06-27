@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 const EMPTY = {
   title: "", subtitle: "", description: "", category: "Workbooks", price: "", original_price: "",
-  image: "", is_bundle: false, featured: false, pages: 0, tagsText: "", insideText: "",
+  image: "", is_bundle: false, featured: false, pages: 0, file_type: "1 PDF", tagsText: "", insideText: "",
 };
 
 export default function Admin() {
@@ -65,6 +65,7 @@ export default function Admin() {
       title: form.title, subtitle: form.subtitle, description: form.description, category: form.category,
       price: parseFloat(form.price), original_price: parseFloat(form.original_price) || 0,
       image: form.image, is_bundle: !!form.is_bundle, featured: !!form.featured, pages: parseInt(form.pages) || 0,
+      file_type: form.file_type || "1 PDF",
       tags: form.tagsText.split(",").map((t) => t.trim()).filter(Boolean),
       inside: form.insideText.split("\n").map((t) => t.trim()).filter(Boolean),
     };
@@ -145,7 +146,10 @@ export default function Admin() {
               <Field label="Description"><textarea rows={4} value={form.description} onChange={(e) => setField("description", e.target.value)} className="inp resize-none" data-testid="form-description" /></Field>
               <Field label="What's inside (one per line)"><textarea rows={4} value={form.insideText} onChange={(e) => setField("insideText", e.target.value)} className="inp resize-none" data-testid="form-inside" /></Field>
               <Field label="Tags (comma separated)"><input value={form.tagsText} onChange={(e) => setField("tagsText", e.target.value)} className="inp" data-testid="form-tags" /></Field>
-              <Field label="Pages"><input type="number" value={form.pages} onChange={(e) => setField("pages", e.target.value)} className="inp" data-testid="form-pages" /></Field>
+              <div className="grid grid-cols-2 gap-4">
+                <Field label="Pages"><input type="number" value={form.pages} onChange={(e) => setField("pages", e.target.value)} className="inp" data-testid="form-pages" /></Field>
+                <Field label="Digital file type(s)"><input value={form.file_type} onChange={(e) => setField("file_type", e.target.value)} className="inp" data-testid="form-file-type" placeholder="1 PDF" /></Field>
+              </div>
 
               <Field label="Product image">
                 {form.image && <img src={form.image} alt="preview" className="w-32 h-32 object-cover rounded-xl mb-3 border border-brand-brown/15" data-testid="form-image-preview" />}

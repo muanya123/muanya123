@@ -122,6 +122,7 @@ class Product(BaseModel):
     rating: float = 5.0
     reviews: int = 20
     pages: int = 0
+    file_type: str = "1 PDF"
     tags: List[str] = []
     inside: List[str] = []
 
@@ -153,6 +154,7 @@ class ProductInput(BaseModel):
     is_bundle: bool = False
     featured: bool = False
     pages: int = 0
+    file_type: str = "1 PDF"
     tags: List[str] = []
     inside: List[str] = []
 
@@ -218,6 +220,7 @@ CATALOG = [
     {"slug": "socratic-questions-cheat-sheet", "title": "Socratic Questions Cheat Sheet", "subtitle": "Guided discovery in session", "category": "Cheat Sheets", "price": 5.9, "original_price": 11.9, "image": IMG["j1"], "reviews": 91, "pages": 6, "tags": ["CBT", "Therapist tool"], "inside": ["Socratic questioning framework", "Question banks by goal", "Cognitive-restructuring prompts"], "description": "A clinician's quick reference for guided discovery and gently challenging unhelpful beliefs."},
     {"slug": "smart-goals-treatment-planning", "title": "SMART Goals & Treatment Planning", "subtitle": "250+ ready treatment goals", "category": "Cheat Sheets", "price": 8.31, "original_price": 19.9, "image": IMG["nb2"], "reviews": 77, "pages": 30, "tags": ["Documentation", "250+ goals"], "inside": ["250+ SMART treatment goals", "Objectives by presenting problem", "Documentation templates"], "description": "Cut your paperwork time with a library of ready-to-adapt SMART goals and clinical documentation tools."},
     {"slug": "feelings-poster-set", "title": "Feelings & Calm-Corner Poster Set", "subtitle": "Warm classroom visuals", "category": "Posters & Wall Art", "price": 6.64, "original_price": 14.9, "image": IMG["j2"], "reviews": 49, "pages": 12, "tags": ["SEL", "Printable"], "inside": ["Feelings-wheel poster", "Calm-down strategy visuals", "Affirmation prints"], "description": "Calming, colourful posters for therapy rooms, classrooms and calm corners."},
+    {"slug": "teen-life-skills-workbook", "title": "Teen Life Skills Workbook | 78-Page Digital Download", "subtitle": "Essential life skills for teens to thrive", "category": "Kids & Teens", "price": 9.9, "original_price": 24.9, "image": IMG["j4"], "featured": True, "pages": 78, "file_type": "1 PDF", "tags": ["78 pages", "Life skills", "Teens", "DBT"], "inside": ["Communication: express thoughts, emotions and needs effectively", "Executive functioning: planning, organisation and time management", "Basic needs: health, nutrition, household tasks and personal safety", "Practical life skills: transportation, budgeting and career readiness", "Personal growth and well-being: stress management, self-care and leisure habits", "Independence and advocacy: citizenship, legal rights, self-advocacy and decision-making"], "description": "Empower teens with the essential life skills they need to thrive! Created by a Licensed Clinical Social Worker, this 78-page digital workbook is designed to help teens build confidence, independence, and the ability to navigate daily responsibilities.\n\nWho is this for?\nPerfect for therapists, school counsellors, teachers, educators, and parents looking for an engaging, structured resource to help teens develop real-world skills. Whether you are using it for individual learning, therapy sessions, or classroom activities, this workbook provides practical tools to support lifelong success.\n\nGive teens the skills they need to feel confident and prepared for the future!"},
 ]
 
 
