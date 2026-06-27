@@ -1,0 +1,77 @@
+{
+  "theme": "Light",
+  "archetype": "Organic & Earthy",
+  "design_philosophy": "Premium, clean, science-backed, warm-but-professional. Utilizing organic spacing and layout to create a soothing yet highly trusted e-commerce experience. Optimized for conversion through trust-first design (reviews, sales count) and clarity.",
+  "colors": {
+    "primary": "#D96C4A",
+    "primary_hover": "#C25D3E",
+    "background_base": "#FDFBF7",
+    "background_surface": "#F4EFE6",
+    "text_main": "#262626",
+    "text_muted": "#5C5C5C",
+    "accent_brown": "#8A5A44",
+    "accent_cream": "#F9F6F0",
+    "border_light": "rgba(138, 90, 68, 0.15)"
+  },
+  "typography": {
+    "heading_font": "Cormorant Garamond",
+    "body_font": "Outfit",
+    "scales": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tight leading-none text-[#262626] font-medium",
+      "h2": "text-3xl lg:text-4xl tracking-tight text-[#262626] font-medium",
+      "h3": "text-xl lg:text-2xl text-[#262626] font-medium",
+      "body": "text-base leading-relaxed text-[#5C5C5C]",
+      "small": "text-sm tracking-wide text-[#5C5C5C]",
+      "overline": "text-xs tracking-[0.2em] uppercase text-[#8A5A44] font-bold"
+    }
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-20 lg:py-32",
+    "container_max_width": "max-w-7xl mx-auto px-6 lg:px-8",
+    "grid_bento": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-8",
+    "grid_shop": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "card_padding": "p-8 md:p-10"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#D96C4A] text-[#FDFBF7] hover:bg-[#C25D3E] rounded-full px-8 py-4 transition-all duration-300 font-medium inline-flex items-center justify-center",
+      "secondary": "bg-transparent border-2 border-[#8A5A44] text-[#8A5A44] hover:bg-[#8A5A44] hover:text-[#FDFBF7] rounded-full px-8 py-4 transition-all duration-300 font-medium inline-flex items-center justify-center"
+    },
+    "cards": "bg-[#FDFBF7] border border-[#8A5A44]/15 rounded-2xl shadow-[0_4px_20px_rgba(138,90,68,0.05)] hover:shadow-[0_8px_30px_rgba(138,90,68,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden",
+    "badges": "inline-flex items-center px-3 py-1 rounded-full bg-[#D96C4A]/10 text-[#8A5A44] text-xs font-bold uppercase tracking-wider",
+    "inputs": "w-full bg-[#F4EFE6] border border-[#8A5A44]/20 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#D96C4A]/50 transition-all text-[#262626]"
+  },
+  "imagery": {
+    "hero_background": "https://images.unsplash.com/photo-1628965882741-570e75becd5d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMHdhcm0lMjBlYXJ0aHklMjB0ZXh0dXJlfGVufDB8fHx8MTc4MjUyMzIwMXww&ixlib=rb-4.1.0&q=85",
+    "founder_portrait": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHx0aGVyYXBpc3QlMjBwb3J0cmFpdCUyMHdhcm0lMjBzbWlsaW5nfGVufDB8fHx8MTc4MjUyMzIwMXww&ixlib=rb-4.1.0&q=85",
+    "product_mockup_1": "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxjbGVhbiUyMGRlc2slMjBub3RlYm9vayUyMHN0dWR5JTIwbWVudGFsJTIwaGVhbHRofGVufDB8fHx8MTc4MjUyMzIwMXww&ixlib=rb-4.1.0&q=85",
+    "product_mockup_2": "https://images.unsplash.com/photo-1620275765334-4ed948bb4502?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMGRlc2slMjBub3RlYm9vayUyMHN0dWR5JTIwbWVudGFsJTIwaGVhbHRofGVufDB8fHx8MTc4MjUyMzIwMXww&ixlib=rb-4.1.0&q=85",
+    "texture_accent": "https://images.pexels.com/photos/25820432/pexels-photo-25820432.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "specific_page_guidelines": {
+    "homepage": {
+      "hero": "Split layout or wide narrative layout. Left: Story-driven narrative heading (Cormorant Garamond) + Social proof (stars). Right: High-quality product bundle image or abstract texture overlay. Use `data-testid='hero-cta'`.",
+      "social_proof_bar": "Minimalist editorial ribbon marquee. Pale background (#F4EFE6) with dark brown text. '35,800+ Sales | 4.9/5 Average Rating | Trusted by 10,000+ Therapists'.",
+      "featured_bundles": "Bento grid layout. The 'Hero' bundle takes col-span-full md:col-span-8 row-span-2. Smaller resources take col-span-4. Clear pricing and 'What's Inside' tags.",
+      "founder_story": "Overlapping layout. Founder portrait on the left, slightly offset. Warm, personal text on the right emphasizing 20+ years of experience.",
+      "newsletter": "Warm terracotta/orange background (#D96C4A). Cream text. Simple input field with a contrasting button. 'Free resource lead-magnet section'. Use `data-testid='newsletter-form'`."
+    },
+    "shop": "Grid layout. Filters on the left (or top as a pill-list). Cards must show preview image, title, price, and a subtle 'Digital Download' badge. Use `data-testid='product-card'`.",
+    "product_detail": "Immersive split. Large preview on left (sticky). Right: Title, price, Add to Cart (sticky on mobile), detailed 'What you get' list with icons. Reassure digital delivery instantly.",
+    "cart_checkout": "High-trust, clean. Remove distractions. Reiterate 'Instant Download' and 'Secure Stripe Checkout'. Use Shadcn components here for reliable logic.",
+    "bundles": "Focus on value comparison. Show 'Total Value vs Bundle Price' distinctly. High visual hierarchy."
+  },
+  "accessibility_and_interactions": {
+    "testing": "All interactive elements MUST include a `data-testid` attribute (e.g., `data-testid='add-to-cart-button'`, `data-testid='category-filter'`).",
+    "motion": "Subtle, organic. Use `framer-motion` for soft fade-ups (y: 20, opacity: 0 -> 1) on scroll. Hover states on cards should have a gentle lift (`-translate-y-1`) and increased shadow. Buttons click effect scale down slightly (`active:scale-95`).",
+    "contrast": "Ensure cream text on orange meets 4.5:1 ratio. Text colors should explicitly use #262626 or #5C5C5C for readability on cream backgrounds."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5, use accent brown (#8A5A44) or charcoal black (#262626) for colors."
+  },
+  "tech_stack_notes": {
+    "ui_components": "Use custom HTML/Tailwind for marketing layouts (hero, bento grids, overlapping). Use highly customized Shadcn components for complex logic (modals, selects, checkout, toast notifications). Must use .js/.jsx (no TSX).",
+    "data_attributes": "Enforce `data-testid` universally for buttons, inputs, links, and forms."
+  }
+}
