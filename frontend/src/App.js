@@ -1,5 +1,5 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/Navbar";
@@ -11,9 +11,29 @@ import Bundles from "@/pages/Bundles";
 import About from "@/pages/About";
 import Cart from "@/pages/Cart";
 import CheckoutReturn from "@/pages/CheckoutReturn";
+import AdminLogin from "@/pages/AdminLogin";
+import Admin from "@/pages/Admin";
 
-function ScrollTop() {
-  return null;
+function Shell() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+  return (
+    <>
+      {!isAdmin && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/product/:slug" element={<ProductDetail />} />
+        <Route path="/bundles" element={<Bundles />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout/return" element={<CheckoutReturn />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+      {!isAdmin && <Footer />}
+    </>
+  );
 }
 
 function App() {
@@ -22,18 +42,7 @@ function App() {
       <CartProvider>
         <BrowserRouter>
           <Toaster position="top-center" richColors />
-          <Navbar />
-          <ScrollTop />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/bundles" element={<Bundles />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout/return" element={<CheckoutReturn />} />
-          </Routes>
-          <Footer />
+          <Shell />
         </BrowserRouter>
       </CartProvider>
     </div>

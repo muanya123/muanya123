@@ -31,7 +31,7 @@ export const Footer = () => (
       </div>
     </div>
     <div className="border-t border-brand-cream/10 py-6 text-center text-xs text-brand-cream/50">
-      © {new Date().getFullYear()} EllenaPurpose. All resources are for professional and personal use.
+      © {new Date().getFullYear()} EllenaPurpose. All resources are for professional and personal use. · <Link to="/admin/login" className="hover:text-brand-orange transition-colors">Admin</Link>
     </div>
   </footer>
 );

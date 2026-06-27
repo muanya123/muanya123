@@ -1,0 +1,47 @@
+{
+  "summary": "Admin auth + product CRUD + image upload validated end-to-end. 15/16 backend admin tests pass; 24/24 storefront regression tests pass. Admin UI flow (login, create, edit, delete, guard, logout) fully works. Two critical issues found: (1) Home page crashes with 'audiences is not defined' so '/' renders blank, (2) /api/admin/upload returns an unreachable cluster URL (403) instead of the public REACT_APP_BACKEND_URL host.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/admin/upload", "issue": "Returned 'url' uses request.base_url which resolves to internal cluster host 'http(s)://success-social-work.cluster-2.preview.emergentcf.cloud/...' that returns 403 publicly. The image itself IS reachable at REACT_APP_BACKEND_URL host (verified 200), so the URL builder is the bug. Use REACT_APP_BACKEND_URL/PUBLIC_BASE_URL env var (or return a relative path '/api/files/...') so product.image is loadable in browsers.", "priority": "HIGH"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Home (/app/frontend/src/pages/Home.jsx line 87)", "issue": "ReferenceError: 'audiences is not defined' - the `audiences` array is referenced inside the MADE FOR section but never declared. The entire Home component crashes and the page renders blank (only Navbar + Footer visible). React error boundary suggestion logged in console.", "selector": "audience-section", "priority": "CRITICAL"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home copy", "issues": ["Required heading 'Families. Educators. Clinicians.' is NOT present (current code still says 'The people who help people'). New paragraph text from spec is also missing. Testimonials heading 'What people are saying' exists in JSX but can't be verified because Home crashes."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin.py",
+    "/app/backend/tests/test_backend.py",
+    "/app/test_reports/pytest/admin_results.xml"
+  ],
+  "action_items": [
+    "Fix Home.jsx: define the missing `audiences` constant array (e.g. ['Families','Educators','Clinicians','Therapists','Social workers','Teachers']) so the page renders.",
+    "Update home copy: change h2 in MADE FOR section to 'Families. Educators. Clinicians.' and use the new spec paragraph.",
+    "Fix /api/admin/upload to return URL built from a public base (REACT_APP_BACKEND_URL/PUBLIC_BASE_URL env or relative '/api/files/{path}') instead of FastAPI request.base_url, otherwise uploaded product images will be broken in browsers.",
+    "After Home is fixed, re-verify Stripe TEST checkout end-to-end (not executable now because Home page is the storefront entry)."
+  ],
+  "critical_code_review_comments": [
+    "server.py upload_image: building URL with request.base_url is fragile inside k8s ingress. Prefer os.environ['PUBLIC_BASE_URL'] or return relative '/api/files/...'.",
+    "server.py seed_admin updates hash if password changed - good.  bcrypt hashes via bcrypt.gensalt() (verified via successful login).",
+    "Home.jsx uses an undefined variable; missing data fixture (`audiences`). No error boundary in App.js to contain such failures.",
+    "No brute-force lockout on /api/auth/login (spec mentioned lockout after 5 fails - not implemented). Not a blocker for this iteration but worth noting.",
+    "Auth uses Bearer token in localStorage as designed; no httpOnly cookies. Matches stated requirement, no change needed."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin.py (new)"
+  ],
+  "success_rate": {"backend": "97% (39/40 incl. regression - only upload-URL fetch failed)", "frontend": "85% (admin flow 100%; home page broken)"},
+  "test_credentials": "Admin: ellena@ellenapurpose.com / EllenaAdmin2026! (from /app/memory/test_credentials.md). Stripe test card 4242 4242 4242 4242.",
+  "seed_data_creation": "Created TEST_subscriber@example.com newsletter row (existing test), TEST UI product was created+edited+deleted via UI (cleaned up). One uploaded test image is present in storage at ellenapurpose/products/<uuid>.png (not cleaned - no delete endpoint).",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "main_agent_can_self_test": false,
+  "context_for_next_testing_agent": "Backend admin endpoints (login, me, products CRUD, upload) are solid. Re-run /app/backend/tests/test_admin.py to verify upload URL bug fix - the test asserts the returned URL is GET-able publicly. Frontend admin flow at /admin works perfectly. Re-test Home '/' after audiences/missing-array fix and copy updates. Verify /api/files/{path} link returned by upload is loadable in the browser via REACT_APP_BACKEND_URL host (not cluster-internal host).",
+  "rca of the issue": "Home blank: Home.jsx references {audiences.map(...)} but the audiences array was likely removed during the copy edits this iteration; React throws ReferenceError, error bubbles to root, component returns nothing -> blank screen. Upload URL 403: FastAPI request.base_url is derived from the inbound Host header which inside the cluster resolves to *.cluster-2.preview.emergentcf.cloud (k8s service host) instead of the public preview emergentagent.com host. The public CDN/ingress does NOT serve that cluster host, hence 403. Fix: construct URL from REACT_APP_BACKEND_URL/PUBLIC_BASE_URL env var, or return relative '/api/files/{path}' and let the frontend prefix REACT_APP_BACKEND_URL when rendering."
+}

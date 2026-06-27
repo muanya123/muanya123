@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Star, ArrowRight, ShieldCheck, Zap, BookOpen, Brain, Quote, Check } from "lucide-react";
+import { Star, ArrowRight, ShieldCheck, Zap, BookOpen, Brain, Quote } from "lucide-react";
 import { fetchProducts, money } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 import { Newsletter } from "@/components/Newsletter";
@@ -10,10 +10,10 @@ const HERO_IMG = "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?c
 const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_success-social-work/artifacts/xmakm44f_IMG_7056.png";
 
 const benefits = [
-  { icon: Brain, title: "Science-backed", text: "Every worksheet is grounded in CBT, DBT, ACT and polyvagal frameworks — not guesswork." },
+  { icon: Brain, title: "Science-backed", text: "Every worksheet is grounded in CBT, DBT, ACT and polyvagal frameworks, not guesswork." },
   { icon: Zap, title: "Instant download", text: "Pay once, download immediately. Print or share digitally with clients in seconds." },
   { icon: BookOpen, title: "Ready to use", text: "Clean, client-friendly design that needs zero editing. Open, print, and you're in session." },
-  { icon: ShieldCheck, title: "Clinician-made", text: "Created by a licensed social worker with 20+ years of front-line experience." },
+  { icon: ShieldCheck, title: "Clinician-made", text: "Created by a licensed mental health professional with 10+ years of front-line experience." },
 ];
 
 const testimonials = [
@@ -23,8 +23,6 @@ const testimonials = [
 ];
 
 const social = ["35,800+ Downloads", "4.9/5 Average Rating", "Trusted by 10,000+ Therapists", "Instant Digital Delivery", "Clinician-Crafted"];
-
-const audiences = ["Coaches", "Therapists", "Counselors", "Social Workers", "Teachers", "Parents"];
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
@@ -47,7 +45,7 @@ export default function Home() {
               Therapy resources that feel as good as they work.
             </h1>
             <p className="text-lg text-brand-muted max-w-lg mb-9 leading-relaxed">
-              Evidence-based worksheets, workbooks and flashcards for coaches, therapists, counsellors, social workers, teachers and parents. Download instantly and put them to work in everyday practice.
+              Evidence-based worksheets, workbooks and flashcards for parents, coaches, therapists, counsellors, social workers and teachers. Download instantly and put them to work in everyday practice.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/shop" className="bg-brand-orange text-brand-cream rounded-full px-8 py-4 font-medium inline-flex items-center justify-center gap-2 hover:bg-brand-orangeHover active:scale-95 transition-all" data-testid="hero-cta">
@@ -83,7 +81,8 @@ export default function Home() {
       {/* MADE FOR */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 lg:pt-24 text-center" data-testid="audience-section">
         <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Made for</span>
-        <h2 className="font-heading text-3xl lg:text-4xl text-brand-ink mt-3 mb-8">The people who help people</h2>
+        <h2 className="font-heading text-3xl lg:text-4xl text-brand-ink mt-3 mb-4">The people who help people</h2>
+        <p className="text-brand-muted max-w-2xl mx-auto mb-8">Made for parents of children diagnosed with Autism and ADHD, and the coaches, therapists, counsellors, social workers and teachers who support them every day.</p>
         <div className="flex flex-wrap justify-center gap-3">
           {audiences.map((a, i) => (
             <motion.span key={a} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
@@ -98,7 +97,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28" data-testid="benefits-section">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Why clinicians choose us</span>
-          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3">Built for real practice, not a stock photo.</h2>
+          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3">Built for real practice. Clinician-made.</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {benefits.map((b, i) => (
@@ -140,8 +139,8 @@ export default function Home() {
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Our story</span>
           <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3 mb-6">Made by a mental health professional who truly gets it.</h2>
           <div className="space-y-4 text-brand-muted leading-relaxed">
-            <p>I'm Ellena — a mental health professional who spends my days supporting people through their hardest moments. I curated this library because I was tired of cobbling resources together late at night between sessions and school runs.</p>
-            <p>Every tool here is something I'd actually hand a client, a student or my own family: clear, compassionate, and grounded in the science. No fluff, no jargon — just resources that make supporting others lighter and progress faster.</p>
+            <p>I'm Ellena, a mental health professional who spends my days supporting people through their hardest moments. I curated this library because I was tired of cobbling resources together late at night between sessions and school runs.</p>
+            <p>Every tool here is something I'd actually hand a client, a student or my own family: clear, compassionate, and grounded in the science. No fluff, no jargon, just resources that make supporting others lighter and progress faster.</p>
             <p className="font-heading text-2xl text-brand-ink italic">"Good tools shouldn't be a luxury. They belong on every helper's and parent's desk."</p>
           </div>
           <Link to="/about" className="inline-flex items-center gap-2 mt-8 text-brand-orange font-medium hover:gap-3 transition-all" data-testid="founder-cta">
@@ -155,7 +154,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-14">
             <span className="text-xs tracking-[0.2em] uppercase text-brand-orange font-semibold">Loved by helpers everywhere</span>
-            <h2 className="font-heading text-4xl lg:text-5xl text-brand-cream mt-3">1,400+ five-star reviews</h2>
+            <h2 className="font-heading text-4xl lg:text-5xl text-brand-cream mt-3">What people are saying</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (

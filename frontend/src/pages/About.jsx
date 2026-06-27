@@ -23,10 +23,10 @@ export default function About() {
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Meet the founder</span>
           <h1 className="font-heading text-5xl lg:text-6xl text-brand-ink mt-3 mb-6">Hi, I'm Ellena.</h1>
           <div className="space-y-4 text-brand-muted leading-relaxed">
-            <p>I'm a mental health professional, and I spend my days helping people navigate their hardest seasons — alongside the therapists, counsellors, teachers and parents who support them.</p>
-            <p>Everywhere I worked I saw the same thing: caring, exhausted people reinventing the wheel. Building worksheets from scratch. Searching for the right words. Prepping at midnight for tomorrow's session — or tomorrow's hard conversation at home.</p>
-            <p>So I brought together the resources I wished everyone had — evidence-based, beautifully clear, and ready to use in everyday practice. Whether you're in a therapy room, a classroom or a kitchen, these tools meet you where you are.</p>
-            <p className="font-heading text-2xl text-brand-ink italic">"My mission is simple: make great mental-health tools accessible to every helper and every parent, so they can spend their energy where it matters — with people."</p>
+            <p>I'm a mental health professional, and I spend my days helping people navigate their hardest seasons, alongside the parents, coaches, therapists, counsellors, teachers and social workers who support them.</p>
+            <p>Everywhere I worked I saw the same thing: caring, exhausted people reinventing the wheel. Building worksheets from scratch. Searching for the right words. Prepping at midnight for tomorrow's session, or tomorrow's hard conversation at home.</p>
+            <p>So I brought together the resources I wished everyone had: evidence-based, beautifully clear, and ready to use in everyday practice. Whether you're in a therapy room, a classroom or a kitchen, these tools meet you where you are.</p>
+            <p className="font-heading text-2xl text-brand-ink italic">"My mission is simple: make great mental-health tools accessible to every helper and every parent, so they can spend their energy where it matters, with people."</p>
           </div>
           <Link to="/shop" className="inline-flex items-center gap-2 mt-8 bg-brand-orange text-brand-cream rounded-full px-8 py-4 font-medium hover:bg-brand-orangeHover active:scale-95 transition-all" data-testid="about-cta">
             Explore the resources <ArrowRight className="w-5 h-5" />

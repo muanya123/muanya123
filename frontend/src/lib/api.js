@@ -36,3 +36,38 @@ export const getCheckoutStatus = async (sessionId) => {
 };
 
 export const money = (n) => `$${Number(n).toFixed(2)}`;
+
+export const getToken = () => localStorage.getItem("siw_admin_token");
+const authHeaders = () => ({ Authorization: `Bearer ${getToken()}` });
+
+export const adminLogin = async (email, password) => {
+  const { data } = await api.post("/auth/login", { email, password });
+  return data;
+};
+
+export const adminMe = async () => {
+  const { data } = await api.get("/auth/me", { headers: authHeaders() });
+  return data;
+};
+
+export const adminCreateProduct = async (payload) => {
+  const { data } = await api.post("/admin/products", payload, { headers: authHeaders() });
+  return data;
+};
+
+export const adminUpdateProduct = async (slug, payload) => {
+  const { data } = await api.put(`/admin/products/${slug}`, payload, { headers: authHeaders() });
+  return data;
+};
+
+export const adminDeleteProduct = async (slug) => {
+  const { data } = await api.delete(`/admin/products/${slug}`, { headers: authHeaders() });
+  return data;
+};
+
+export const adminUploadImage = async (file) => {
+  const fd = new FormData();
+  fd.append("file", file);
+  const { data } = await api.post("/admin/upload", fd, { headers: { ...authHeaders(), "Content-Type": "multipart/form-data" } });
+  return data;
+};
