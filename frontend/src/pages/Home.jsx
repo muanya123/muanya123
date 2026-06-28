@@ -128,10 +128,10 @@ export default function Home() {
         </div>
         <div className="order-1 lg:order-2">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Our story</span>
-          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3 mb-6">Made by a mental health professional who truly gets it.</h2>
+          <h2 className="font-heading text-4xl lg:text-5xl text-brand-ink mt-3 mb-6">A little about me.</h2>
           <div className="space-y-4 text-brand-muted leading-relaxed">
-            <p>I'm Ellena, a mental health professional who spends my days supporting people through their hardest moments. I curated this library because I was tired of cobbling resources together late at night between sessions and school runs.</p>
-            <p>Every tool here is something I'd actually hand a client, a student or my own family: clear, compassionate, and grounded in the science. No fluff, no jargon, just resources that make supporting others lighter and progress faster.</p>
+            <p className="whitespace-pre-line">{c.about_intro || "I'm Ellena, a mental health professional who cares deeply about making everyday support feel calmer and more doable, for the people who give so much to others and for those quietly doing the work themselves."}</p>
+            <p className="whitespace-pre-line">{c.about_help || "These resources are here to make your life easier. Whether you are guiding a client, supporting a student, or helping your own family, you'll find clear, ready-to-use tools you can download in seconds and put to work straight away. No prep, no guesswork, just practical support when you need it."}</p>
             <p className="font-heading text-2xl text-brand-ink italic">"Good tools shouldn't be a luxury. They belong on every helper's and parent's desk."</p>
           </div>
           <Link to="/about" className="inline-flex items-center gap-2 mt-8 text-brand-orange font-medium hover:gap-3 transition-all" data-testid="founder-cta">
