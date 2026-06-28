@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Pencil, Trash2, LogOut, X, Upload, Loader2, Package } from "lucide-react";
+import { Plus, Pencil, Trash2, LogOut, X, Upload, Loader2, Package, Sliders } from "lucide-react";
 import { fetchProducts, fetchCategories, adminMe, adminCreateProduct, adminUpdateProduct, adminDeleteProduct, adminUploadImage, money } from "@/lib/api";
 import { toast } from "sonner";
 
@@ -99,6 +99,9 @@ export default function Admin() {
           <p className="text-brand-muted mt-1">{products.length} products in your store</p>
         </div>
         <div className="flex gap-3">
+          <button onClick={() => navigate("/admin/content")} className="border border-brand-brown/30 text-brand-ink rounded-full px-5 py-3 font-medium inline-flex items-center gap-2 hover:bg-brand-surface transition-all" data-testid="admin-content-button">
+            <Sliders className="w-4 h-4" /> Edit site content
+          </button>
           <button onClick={openNew} className="bg-brand-orange text-brand-cream rounded-full px-6 py-3 font-medium inline-flex items-center gap-2 hover:bg-brand-orangeHover transition-all" data-testid="admin-new-product-button">
             <Plus className="w-5 h-5" /> New product
           </button>

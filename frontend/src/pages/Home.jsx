@@ -5,6 +5,7 @@ import { Star, ArrowRight, ShieldCheck, Zap, BookOpen, Brain, Quote } from "luci
 import { fetchProducts, money } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 import { Newsletter } from "@/components/Newsletter";
+import { useContent } from "@/context/ContentContext";
 
 const HERO_IMG = "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_success-social-work/artifacts/xmakm44f_IMG_7056.png";
@@ -26,6 +27,8 @@ const social = ["1,500+ Downloads", "5.0/5 Average Rating", "Resources You Can T
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
+  const { content } = useContent();
+  const c = content || {};
 
   useEffect(() => {
     fetchProducts({ featured: true }).then(setFeatured).catch(() => {});
@@ -37,15 +40,11 @@ export default function Home() {
       <section className="relative overflow-hidden bg-brand-cream">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-brand-orange" fill="#D96C4A" />)}</div>
-              <span className="text-sm text-brand-muted font-medium">5.0 from 20 reviews</span>
-            </div>
             <h1 className="font-heading text-5xl lg:text-6xl xl:text-7xl text-brand-ink leading-[1.02] tracking-tight mb-6">
-              Therapy resources that feel as good as they work.
+              {c.hero_title || "Therapy resources that feel as good as they work."}
             </h1>
             <p className="text-lg text-brand-muted max-w-lg mb-9 leading-relaxed">
-              Evidence-based worksheets, workbooks and flashcards for parents, coaches, therapists, counsellors, social workers and teachers. Download instantly and put them to work in everyday practice.
+              {c.hero_subtitle || "Evidence-based worksheets, workbooks and flashcards for parents, coaches, therapists, counsellors, social workers and teachers. Download instantly and put them to work in everyday practice."}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/shop" className="bg-brand-orange text-brand-cream rounded-full px-8 py-4 font-medium inline-flex items-center justify-center gap-2 hover:bg-brand-orangeHover active:scale-95 transition-all" data-testid="hero-cta">
@@ -58,7 +57,7 @@ export default function Home() {
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
             <div className="absolute -inset-4 bg-brand-surface rounded-[2rem] -rotate-2" />
-            <img src={HERO_IMG} alt="Therapy worksheets" className="relative rounded-[2rem] shadow-2xl w-full object-cover aspect-[4/5]" />
+            <img src={c.hero_image || HERO_IMG} alt="Therapy worksheets" className="relative rounded-[2rem] shadow-2xl w-full object-cover aspect-[4/5]" />
             <div className="absolute -bottom-6 -left-6 bg-brand-ink text-brand-cream rounded-2xl px-6 py-4 shadow-xl">
               <div className="font-heading text-3xl">8,000+</div>
               <div className="text-xs uppercase tracking-wider text-brand-cream/70">pages of resources</div>
@@ -125,7 +124,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center" data-testid="founder-section">
         <div className="relative order-2 lg:order-1">
           <div className="absolute -inset-4 bg-brand-orange/10 rounded-[2rem] rotate-2" />
-          <img src={FOUNDER_IMG} alt="Ellena, founder" className="relative rounded-[2rem] shadow-xl w-full object-cover aspect-[4/5]" />
+          <img src={c.founder_image || FOUNDER_IMG} alt="Ellena, founder" className="relative rounded-[2rem] shadow-xl w-full object-cover object-top aspect-[4/5]" />
         </div>
         <div className="order-1 lg:order-2">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">Our story</span>

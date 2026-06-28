@@ -71,3 +71,13 @@ export const adminUploadImage = async (file) => {
   const { data } = await api.post("/admin/upload", fd, { headers: { ...authHeaders(), "Content-Type": "multipart/form-data" } });
   return data;
 };
+
+export const getContent = async () => {
+  const { data } = await api.get("/content");
+  return data;
+};
+
+export const adminUpdateContent = async (payload) => {
+  const { data } = await api.put("/admin/content", payload, { headers: authHeaders() });
+  return data;
+};

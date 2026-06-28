@@ -224,6 +224,48 @@ CATALOG = [
 ]
 
 
+SITE_BANNER = "https://static.prod-images.emergentagent.com/jobs/a60d81ad-c0da-457a-a33f-7ec0130789c3/images/bd5cf7107007804ad2a1483e48bdde84ef0185f8f2233330fa61b5506c10ea74.png"
+FOUNDER_PHOTO = "https://customer-assets.emergentagent.com/job_success-social-work/artifacts/xmakm44f_IMG_7056.png"
+HERO_PHOTO = "https://images.unsplash.com/photo-1612367980327-7454a7276aa7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
+
+CONTENT_DEFAULTS = {
+    "id": "site",
+    "banner_enabled": True,
+    "banner_image": SITE_BANNER,
+    "banner_text": "Therapy & Wellbeing Resources for Everyone",
+    "hero_title": "Therapy resources that feel as good as they work.",
+    "hero_subtitle": "Evidence-based worksheets, workbooks and flashcards for parents, coaches, therapists, counsellors, social workers and teachers. Download instantly and put them to work in everyday practice.",
+    "hero_image": HERO_PHOTO,
+    "about_title": "Hi, I'm Ellena.",
+    "about_intro": "I'm Ellena, a mental health professional who cares deeply about making everyday support feel calmer and more doable, for the people who give so much to others and for those quietly doing the work themselves.",
+    "about_help": "These resources are here to make your life easier. Whether you are guiding a client, supporting a student, or helping your own family, you'll find clear, ready-to-use tools you can download in seconds and put to work straight away. No prep, no guesswork, just practical support when you need it.",
+    "founder_image": FOUNDER_PHOTO,
+}
+
+
+class ContentInput(BaseModel):
+    banner_enabled: Optional[bool] = None
+    banner_image: Optional[str] = None
+    banner_text: Optional[str] = None
+    hero_title: Optional[str] = None
+    hero_subtitle: Optional[str] = None
+    hero_image: Optional[str] = None
+    about_title: Optional[str] = None
+    about_intro: Optional[str] = None
+    about_help: Optional[str] = None
+    founder_image: Optional[str] = None
+
+
+async def seed_content():
+    existing = await db.site_content.find_one({"id": "site"})
+    if not existing:
+        await db.site_content.insert_one(dict(CONTENT_DEFAULTS))
+    else:
+        merged = {k: v for k, v in CONTENT_DEFAULTS.items() if k not in existing}
+        if merged:
+            await db.site_content.update_one({"id": "site"}, {"$set": merged})
+
+
 async def seed_products():
     count = await db.products.count_documents({})
     if count == 0:
@@ -249,6 +291,7 @@ async def seed_admin():
 async def on_startup():
     await seed_products()
     await seed_admin()
+    await seed_content()
     try:
         init_storage()
         logger.info("Storage initialized")
@@ -395,6 +438,20 @@ async def stripe_webhook(request: Request):
         logger.error(f"Webhook error: {e}")
         raise HTTPException(status_code=400, detail="Webhook error")
     return {"received": True}
+
+
+@api_router.get("/content")
+async def get_content():
+    doc = await db.site_content.find_one({"id": "site"}, {"_id": 0})
+    return doc or CONTENT_DEFAULTS
+
+
+@api_router.put("/admin/content")
+async def update_content(data: ContentInput, admin=Depends(get_current_admin)):
+    payload = {k: v for k, v in data.model_dump().items() if v is not None}
+    await db.site_content.update_one({"id": "site"}, {"$set": payload}, upsert=True)
+    doc = await db.site_content.find_one({"id": "site"}, {"_id": 0})
+    return doc
 
 
 @api_router.post("/auth/login")
