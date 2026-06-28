@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { fetchProducts, fetchCategories } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 import { Newsletter } from "@/components/Newsletter";
+import { useContent } from "@/context/ContentContext";
 
 export default function Shop() {
   const [params, setParams] = useSearchParams();
@@ -10,6 +11,8 @@ export default function Shop() {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+  const { content } = useContent();
+  const c = content || {};
 
   useEffect(() => {
     fetchCategories().then((c) => setCategories(["All", ...c])).catch(() => {});
@@ -32,8 +35,8 @@ export default function Shop() {
       <section className="bg-brand-surface py-16 border-b border-brand-brown/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-brown font-semibold">The collection</span>
-          <h1 className="font-heading text-5xl lg:text-6xl text-brand-ink mt-3 mb-4">Shop all resources</h1>
-          <p className="text-brand-muted max-w-xl">Clinician-crafted, instantly downloadable tools for every modality and population you work with.</p>
+          <h1 className="font-heading text-5xl lg:text-6xl text-brand-ink mt-3 mb-4">{c.shop_title || "Shop all resources"}</h1>
+          <p className="text-brand-muted max-w-xl">{c.shop_subtitle || "Clinician-crafted, instantly downloadable tools for every modality and population you support."}</p>
         </div>
       </section>
 

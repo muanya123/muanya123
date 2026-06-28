@@ -5,11 +5,14 @@ import { Check, ArrowRight } from "lucide-react";
 import { fetchProducts, money } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { Newsletter } from "@/components/Newsletter";
+import { useContent } from "@/context/ContentContext";
 import { toast } from "sonner";
 
 export default function Bundles() {
   const [bundles, setBundles] = useState([]);
   const { addItem } = useCart();
+  const { content } = useContent();
+  const c = content || {};
 
   useEffect(() => {
     fetchProducts({ category: "Bundles" }).then(setBundles).catch(() => {});
@@ -20,8 +23,8 @@ export default function Bundles() {
       <section className="bg-brand-ink py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <span className="text-xs tracking-[0.2em] uppercase text-brand-orange font-semibold">Best value</span>
-          <h1 className="font-heading text-5xl lg:text-6xl text-brand-cream mt-3 mb-4">Save big with bundles</h1>
-          <p className="text-brand-cream/70 max-w-xl mx-auto">Stock your whole practice in one download. Each bundle is curated by modality and population — at up to 70% off individual prices.</p>
+          <h1 className="font-heading text-5xl lg:text-6xl text-brand-cream mt-3 mb-4">{c.bundles_title || "Save big with bundles"}</h1>
+          <p className="text-brand-cream/70 max-w-xl mx-auto">{c.bundles_subtitle || "Stock your whole practice in one download. Each bundle is curated by modality and population, at up to 70% off individual prices."}</p>
         </div>
       </section>
 

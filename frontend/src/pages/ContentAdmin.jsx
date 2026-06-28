@@ -19,6 +19,14 @@ const FIELDS = [
   { key: "about_intro", label: "About me", type: "textarea" },
   { key: "about_help", label: "How these resources help", type: "textarea" },
   { key: "founder_image", label: "Your photo", type: "image" },
+  { section: "Shop page" },
+  { key: "shop_title", label: "Shop heading", type: "text" },
+  { key: "shop_subtitle", label: "Shop subtitle", type: "textarea" },
+  { section: "Bundles page" },
+  { key: "bundles_title", label: "Bundles heading", type: "text" },
+  { key: "bundles_subtitle", label: "Bundles subtitle", type: "textarea" },
+  { section: "Cart page" },
+  { key: "cart_title", label: "Cart heading", type: "text" },
 ];
 
 export default function ContentAdmin() {
@@ -57,6 +65,9 @@ export default function ContentAdmin() {
         banner_text: form.banner_text, banner_image: form.banner_image, banner_enabled: !!form.banner_enabled,
         hero_title: form.hero_title, hero_subtitle: form.hero_subtitle, hero_image: form.hero_image,
         about_title: form.about_title, about_intro: form.about_intro, about_help: form.about_help, founder_image: form.founder_image,
+        shop_title: form.shop_title, shop_subtitle: form.shop_subtitle,
+        bundles_title: form.bundles_title, bundles_subtitle: form.bundles_subtitle,
+        cart_title: form.cart_title,
       };
       await adminUpdateContent(payload);
       refresh();

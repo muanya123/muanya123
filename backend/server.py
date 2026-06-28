@@ -240,6 +240,11 @@ CONTENT_DEFAULTS = {
     "about_intro": "I'm Ellena, a mental health professional who cares deeply about making everyday support feel calmer and more doable, for the people who give so much to others and for those quietly doing the work themselves.",
     "about_help": "These resources are here to make your life easier. Whether you are guiding a client, supporting a student, or helping your own family, you'll find clear, ready-to-use tools you can download in seconds and put to work straight away. No prep, no guesswork, just practical support when you need it.",
     "founder_image": FOUNDER_PHOTO,
+    "shop_title": "Shop all resources",
+    "shop_subtitle": "Clinician-crafted, instantly downloadable tools for every modality and population you support.",
+    "bundles_title": "Save big with bundles",
+    "bundles_subtitle": "Stock your whole practice in one download. Each bundle is curated by modality and population, at up to 70% off individual prices.",
+    "cart_title": "Your cart",
 }
 
 
@@ -254,6 +259,11 @@ class ContentInput(BaseModel):
     about_intro: Optional[str] = None
     about_help: Optional[str] = None
     founder_image: Optional[str] = None
+    shop_title: Optional[str] = None
+    shop_subtitle: Optional[str] = None
+    bundles_title: Optional[str] = None
+    bundles_subtitle: Optional[str] = None
+    cart_title: Optional[str] = None
 
 
 async def seed_content():

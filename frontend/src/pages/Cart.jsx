@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import { Trash2, Minus, Plus, ShieldCheck, Download, ArrowLeft, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { createCheckout, money } from "@/lib/api";
+import { useContent } from "@/context/ContentContext";
 import { toast } from "sonner";
 
 export default function Cart() {
   const { items, removeItem, updateQty, total, count } = useCart();
+  const { content } = useContent();
+  const c = content || {};
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -45,7 +48,7 @@ export default function Cart() {
   return (
     <main className="max-w-6xl mx-auto px-6 lg:px-8 py-12" data-testid="cart-page">
       <Link to="/shop" className="inline-flex items-center gap-2 text-sm text-brand-muted hover:text-brand-orange mb-6"><ArrowLeft className="w-4 h-4" /> Continue shopping</Link>
-      <h1 className="font-heading text-5xl text-brand-ink mb-10">Your cart</h1>
+      <h1 className="font-heading text-5xl text-brand-ink mb-10">{c.cart_title || "Your cart"}</h1>
 
       <div className="grid lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-4">
