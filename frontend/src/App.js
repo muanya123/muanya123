@@ -22,11 +22,6 @@ function Shell() {
   const isAdmin = location.pathname.startsWith("/admin");
   return (
     <>
-      {!isAdmin && (
-        <div className="bg-white text-brand-ink text-center text-sm font-medium py-2.5 px-4 border-b border-brand-brown/10" data-testid="welcome-banner">
-          Welcome — Therapy &amp; Wellbeing Resources for Everyone
-        </div>
-      )}
       {!isAdmin && <Navbar />}
       {!isAdmin && <PictureBanner />}
       <Routes>
